@@ -1,6 +1,7 @@
 package school.sorokin.hibernatecore.springboottest.service;
 
 import org.springframework.stereotype.Service;
+import school.sorokin.hibernatecore.springboottest.exception.ResourceNotFoundException;
 import school.sorokin.hibernatecore.springboottest.model.Book;
 
 import java.util.HashMap;
@@ -27,7 +28,10 @@ public class BookService {
         return bookCreated;
     }
 
-    public Book findById(Long id) {
+    public Book findById(Long id)
+    {
+        Book book = bookMap.get(id);
+        if (book==null) throw new ResourceNotFoundException("Сущность не найдена");
         return bookMap.get(id);
     }
 
