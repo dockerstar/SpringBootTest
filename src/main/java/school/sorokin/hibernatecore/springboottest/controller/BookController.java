@@ -1,5 +1,6 @@
 package school.sorokin.hibernatecore.springboottest.controller;
 
+import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -21,7 +22,7 @@ public class BookController {
     }
 
     @PostMapping
-    public ResponseEntity<Book> create(@RequestBody Book book) {
+    public ResponseEntity<Book> create(@RequestBody @Valid Book book) {
         log.info("Пользователь создан");
         return ResponseEntity.status(HttpStatus.CREATED).body(bookService.save(book));
     }
@@ -41,7 +42,7 @@ public class BookController {
     @PutMapping("/update/{id}")
     public ResponseEntity<Book> update(
             @PathVariable Long id,
-            @RequestBody Book updateBook) {
+            @RequestBody @Valid Book updateBook) {
         Book book = bookService.findById(id);
         if (book== null) {
             log.info("Book с id = %s не существует".formatted(id));
